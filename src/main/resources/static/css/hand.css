@@ -1,0 +1,209 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b1120;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 25px 40px;
+    background: #111827;
+    border-bottom: 1px solid #334155;
+}
+
+header h1 {
+    margin: 0;
+    color: #2dd4bf;
+    font-size: 28px;
+}
+
+header p {
+    margin-bottom: 0;
+    color: #94a3b8;
+}
+
+main {
+    max-width: 1600px;
+    margin: auto;
+    padding: 30px;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#startBtn {
+    background: #2dd4bf;
+    color: #0f172a;
+}
+
+#stopBtn {
+    background: #ef4444;
+    color: white;
+}
+
+#status {
+    margin-left: auto;
+    color: #2dd4bf;
+    font-weight: bold;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.panel {
+    min-width: 0;
+    padding: 20px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+
+.panel h2 {
+    margin-top: 0;
+    font-size: 17px;
+    color: #94a3b8;
+    letter-spacing: 2px;
+}
+
+.camera-box {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #020617;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+#webcam,
+#outputCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scaleX(-1);
+}
+
+#webcam {
+    z-index: 1;
+}
+
+#outputCanvas {
+    z-index: 2;
+    pointer-events: none;
+}
+
+#handCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    background: #020617;
+    border-radius: 8px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.info-card {
+    min-width: 0;
+    min-height: 105px;
+    padding: 18px 20px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 12px;
+}
+
+.info-card:hover {
+    border-color: #2dd4bf;
+}
+
+.info-card p {
+    margin: 0 0 12px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.info-card h2 {
+    margin: 0;
+    color: #2dd4bf;
+    font-size: 24px;
+    overflow-wrap: anywhere;
+}
+
+#leftHandAngle,
+#leftMovement {
+    color: #38bdf8;
+}
+
+#rightHandAngle,
+#rightMovement {
+    color: #f472b6;
+}
+
+#detectedMotion {
+    color: #fbbf24;
+}
+
+#currentMotion {
+    color: #4ade80;
+}
+
+#bluetoothStatus {
+    color: #94a3b8;
+}
+
+@media (max-width: 1000px) {
+
+    main {
+        padding: 20px;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

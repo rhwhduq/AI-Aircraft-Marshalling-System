@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Aircraft Marshalling System</title>
+    <link rel="stylesheet" href="/css/hand.css">
+</head>
+<body>
+
+<header>
+    <h1>AI Aircraft Marshalling System</h1>
+    <p>AI 기반 항공기 유도 수신호 인식 시스템</p>
+</header>
+
+<main>
+
+    <div class="controls">
+        <button id="startBtn">카메라 시작</button>
+        <button id="stopBtn">카메라 종료</button>
+        <span id="status">대기 중</span>
+    </div>
+
+    <div class="dashboard">
+
+        <section class="panel">
+            <h2>LIVE CAMERA</h2>
+
+            <div class="camera-box">
+                <video id="webcam" autoplay playsinline muted></video>
+                <canvas id="outputCanvas"></canvas>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>DUAL HAND MODEL</h2>
+
+            <canvas id="handCanvas"
+                    width="640"
+                    height="480">
+            </canvas>
+        </section>
+
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <p>인식 상태</p>
+            <h2 id="handStatus">미인식</h2>
+        </div>
+
+        <div class="info-card">
+            <p>인식된 손</p>
+            <h2 id="handSide">0 / 2</h2>
+        </div>
+
+        <div class="info-card">
+            <p>관절 좌표</p>
+            <h2 id="landmarkCount">0 / 42</h2>
+        </div>
+
+        <div class="info-card">
+            <p>FPS</p>
+            <h2 id="fps">0</h2>
+        </div>
+
+        <div class="info-card">
+            <p>왼손 방향</p>
+            <h2 id="leftHandAngle">-°</h2>
+        </div>
+
+        <div class="info-card">
+            <p>오른손 방향</p>
+            <h2 id="rightHandAngle">-°</h2>
+        </div>
+
+        <div class="info-card">
+            <p>왼손 이동</p>
+            <h2 id="leftMovement">-</h2>
+        </div>
+
+        <div class="info-card">
+            <p>오른손 이동</p>
+            <h2 id="rightMovement">-</h2>
+        </div>
+
+        <div class="info-card">
+            <p>양손 사이 거리</p>
+            <h2 id="handDistance">-</h2>
+        </div>
+
+        <div class="info-card">
+            <p>현재 인식 모션</p>
+            <h2 id="detectedMotion">미분류</h2>
+        </div>
+
+        <div class="info-card">
+            <p>현재 실행 모션</p>
+            <h2 id="currentMotion">대기 중</h2>
+        </div>
+
+        <div class="info-card">
+            <p>블루투스 연결 상태</p>
+            <h2 id="bluetoothStatus">미연결</h2>
+        </div>
+
+    </div>
+
+</main>
+
+<script type="module" src="/js/hand.js"></script>
+
+</body>
+</html>
